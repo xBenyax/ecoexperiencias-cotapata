@@ -4,7 +4,7 @@ Experiencia web en 360° para promover el turismo del Parque Nacional Cotapata (
 
 🔗 **Demo en vivo:** https://ecoexperiencias.netlify.app
 
-La página puede tardarse en abrir por los recursos utilizados como las imágenes 360 y los modelos en 3D. Y además se recomienda visitarlo desde un dispositivo móvil el cual tenga la opción de VR y el *Giroscopio*.
+La página puede tardarse en abrir por los recursos utilizados como las imágenes 360 y los modelos en 3D. Y además se recomienda visitarlo desde un dispositivo móvil el cual tenga la opción de VR y el *Giroscopio* habilitado.
 
 ## 📸 Capturas
 
