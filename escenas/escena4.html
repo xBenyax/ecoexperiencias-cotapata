@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Escena 360</title>
+
+  <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+</head>
+
+<body>
+  <a-scene>
+
+    <!-- PRELOAD -->
+    <a-assets>
+      <img id="lugar4" src="/assets/img360/lugar4.jpg">
+      <img id="estrella" src="/assets/icon/estrella.png">
+
+      <!-- ICONOS PLANTAS -->
+      <img id="pla1" src="/assets/img/pla1.jpg">
+      <img id="pla2" src="/assets/img/pla2.jpg">
+      <img id="pla3" src="/assets/img/pla3.jpg">
+
+      <!-- MODELOS 3D -->
+      <a-asset-item id="bromeliaModel" src="/assets/models/bromelia.glb"></a-asset-item>
+      <a-asset-item id="orquideaModel" src="/assets/models/orquidea.glb"></a-asset-item>
+      <a-asset-item id="aguacatilloModel" src="/assets/models/aguacatillo.glb"></a-asset-item>
+
+      <a-asset-item id="jukumariModel" src="/assets/models/jucumari.glb"></a-asset-item>
+      <a-asset-item id="jochiModel" src="/assets/models/jochi.glb"></a-asset-item>
+      <a-asset-item id="tunquiModel" src="/assets/models/tunqui.glb"></a-asset-item>
+
+      <audio id="ambiente" src="/assets/audio/ambiente.mp3"></audio>
+      <audio id="hover" src="/assets/audio/hover.mp3"></audio>
+      <audio id="transicion" src="/assets/audio/transicion.mp3"></audio>
+
+      <audio id="especial" src="/assets/audio/especial.wav"></audio>
+
+      <audio id="jucumarimal" src="/assets/audio/jucumarimal.wav"></audio>
+      <audio id="tunquimal" src="/assets/audio/tunquimal.wav"></audio>
+      <audio id="jochimal" src="/assets/audio/jochimal.wav"></audio>
+
+    </a-assets>
+
+    <a-entity 
+      sound="src: #ambiente; autoplay: true; loop: true; volume: 0.5">
+    </a-entity>
+
+    <!-- SKY -->
+    <a-sky src="#lugar4"></a-sky>
+
+    <!-- ================= JUKUMARI ================= -->
+
+    <a-entity
+      id="jukumari"
+      position="0 0 -6"
+      rotation="0 180 0"
+
+      animation="
+      property: position;
+      dir: alternate;
+      dur: 2000;
+      loop: true;
+      to: 0 0.2 -6">
+
+      <a-gltf-model
+        src="#jukumariModel"
+        scale="1.2 1.2 1.2"
+        rotation="0 180 0"
+        class="clickable"
+
+        sound="src: #hover; on: mouseenter; volume: 1"
+
+        animation__hover="
+        startEvents: mouseenter;
+        property: scale;
+        to: 1.3 1.3 1.3;
+        dur: 300"
+
+        animation__leave="
+        startEvents: mouseleave;
+        property: scale;
+        to: 1.2 1.2 1.2;
+        dur: 300">
+      </a-gltf-model>
+
+      <!-- PANEL -->
+      <a-entity
+        id="panelJukumari"
+        position="0 2 -2"
+        rotation="0 180 0"
+        visible="false">
+
+        <a-plane
+          width="2.5"
+          height="1.4"
+          color="black"
+          opacity="0.75">
+        </a-plane>
+
+        <a-text
+          value="Jukumari\nOso andino del Parque Cotapata.\n\nFamiliarizado con el Aguacatillo."
+          align="center"
+          width="3"
+          color="white"
+          position="0 0.2 0.01">
+        </a-text>
+
+        <a-plane
+          id="btnJucumari"
+          class="clickable"
+          color="#4CAF50"
+          width="1"
+          height="0.3"
+          position="0 -0.4 0.01"
+
+          sound="src: #hover; on: mouseenter; volume: 1"
+
+          animation__hover="
+          startEvents: mouseenter;
+          property: scale;
+          to: 1.1 1.1 1.1;
+          dur: 200"
+
+          animation__leave="
+          startEvents: mouseleave;
+          property: scale;
+          to: 1 1 1;
+          dur: 200">
+        </a-plane>
+
+        <a-text
+          value="Encariñar"
+          align="center"
+          width="2"
+          color="white"
+          position="0 -0.43 0.02">
+        </a-text>
+
+      </a-entity>
+
+    </a-entity>
+
+    <!-- ================= JOCHI ================= -->
+
+    <a-entity
+      id="jochi"
+      position="-2 0 3"
+      rotation="0 50 0"
+
+      animation="
+      property: position;
+      dir: alternate;
+      dur: 2300;
+      loop: true;
+      to: -2 0.2 3">
+
+      <a-gltf-model
+        src="#jochiModel"
+        scale="1 1 1"
+        rotation="0 90 0"
+        class="clickable"
+
+        sound="src: #hover; on: mouseenter; volume: 1"
+
+        animation__hover="
+        startEvents: mouseenter;
+        property: scale;
+        to: 1.1 1.1 1.1;
+        dur: 300"
+
+        animation__leave="
+        startEvents: mouseleave;
+        property: scale;
+        to: 1 1 1;
+        dur: 300">
+      </a-gltf-model>
+
+      <!-- PANEL -->
+      <a-entity
+        id="panelJochi"
+        position="0 2 0"
+        rotation="0 90 0"
+        visible="false">
+
+        <a-plane
+          width="2.5"
+          height="1.4"
+          color="black"
+          opacity="0.75">
+        </a-plane>
+
+        <a-text
+          value="Jochi\nRoedor tipico de los bosques.\n\nFamiliarizado con la Bromelia."
+          align="center"
+          width="3"
+          color="white"
+          position="0 0.2 0.01">
+        </a-text>
+        
+
+        <a-plane
+          id="btnJochi"
+          class="clickable"
+          color="#4CAF50"
+          width="1"
+          height="0.3"
+          position="0 -0.4 0.01"
+
+          sound="src: #hover; on: mouseenter; volume: 1"
+
+          animation__hover="
+          startEvents: mouseenter;
+          property: scale;
+          to: 1.1 1.1 1.1;
+          dur: 200"
+
+          animation__leave="
+          startEvents: mouseleave;
+          property: scale;
+          to: 1 1 1;
+          dur: 200">
+        </a-plane>
+
+        <a-text
+          value="Encariñar"
+          align="center"
+          width="2"
+          color="white"
+          position="0 -0.43 0.02">
+        </a-text>
+
+      </a-entity>
+
+    </a-entity>
+
+
+
+    <!-- ================= TUNQUI ================= -->
+
+    <a-entity
+      id="tunqui"
+      position="5 0 3"
+      rotation="0 20 0"
+
+      animation="
+      property: position;
+      dir: alternate;
+      dur: 1800;
+      loop: true;
+      to: 5 0.2 3">
+
+      <a-gltf-model
+        src="#tunquiModel"
+        scale="1 1 1"
+        rotation="0 260 0"
+        class="clickable"
+
+        sound="src: #hover; on: mouseenter; volume: 1"
+
+        animation__hover="
+        startEvents: mouseenter;
+        property: scale;
+        to: 1.1 1.1 1.1;
+        dur: 300"
+
+        animation__leave="
+        startEvents: mouseleave;
+        property: scale;
+        to: 1 1 1;
+        dur: 300">
+      </a-gltf-model>
+
+      <!-- PANEL -->
+      <a-entity
+        id="panelTunqui"
+        position="-1.5 2 -1.5"
+        rotation="0 -150 0"
+        visible="false">
+
+        <a-plane
+          width="2.5"
+          height="1.4"
+          color="black"
+          opacity="0.75">
+        </a-plane>
+
+        <a-text
+          value="Tunqui\nAve simbolica de Bolivia.\n\nFamiliarizado con la Orquidea."
+          align="center"
+          width="3"
+          color="white"
+          position="0 0.2 0.01">
+        </a-text>
+
+        <a-plane
+          id="btnTunqui"
+          class="clickable"
+          color="#4CAF50"
+          width="1"
+          height="0.3"
+          position="0 -0.4 0.01"
+
+          sound="src: #hover; on: mouseenter; volume: 1"
+
+          animation__hover="
+          startEvents: mouseenter;
+          property: scale;
+          to: 1.1 1.1 1.1;
+          dur: 200"
+
+          animation__leave="
+          startEvents: mouseleave;
+          property: scale;
+          to: 1 1 1;
+          dur: 200">
+        </a-plane>
+
+        <a-text
+          value="Encariñar"
+          align="center"
+          width="2"
+          color="white"
+          position="0 -0.43 0.02">
+        </a-text>
+
+      </a-entity>
+
+    </a-entity>
+    
+    <!-- ================= BROMELIA ================= -->
+
+    <a-gltf-model
+      id="bromelia"
+      src="#bromeliaModel"
+      position="-5 0 -2"
+      scale="0.7 0.7 0.7"
+      visible="false"
+      class="clickable"
+
+      animation__float="
+      property: position;
+      dir: alternate;
+      dur: 1500;
+      loop: true;
+      to: -5 0.4 -2"
+
+      animation__rotate="
+      property: rotation;
+      dur: 5000;
+      loop: true;
+      to: 0 360 0">
+    </a-gltf-model>
+
+
+
+    <!-- ================= ORQUIDEA ================= -->
+
+    <a-gltf-model
+      id="orquidea"
+      src="#orquideaModel"
+      position="5 0 -5"
+      scale="0.7 0.7 0.7"
+      visible="false"
+      class="clickable"
+
+      animation__float="
+      property: position;
+      dir: alternate;
+      dur: 1500;
+      loop: true;
+      to: 5 0.4 -5"
+
+      animation__rotate="
+      property: rotation;
+      dur: 5000;
+      loop: true;
+      to: 0 360 0">
+    </a-gltf-model>
+
+
+
+    <!-- ================= AGUACATILLO ================= -->
+
+    <a-gltf-model
+      id="aguacatillo"
+      src="#aguacatilloModel"
+      position="-5 0 1"
+      scale="0.7 0.7 0.7"
+      visible="false"
+      class="clickable"
+
+      animation__float="
+      property: position;
+      dir: alternate;
+      dur: 1500;
+      loop: true;
+      to: -5 0.4 1"
+
+      animation__rotate="
+      property: rotation;
+      dur: 5000;
+      loop: true;
+      to: 0 360 0">
+    </a-gltf-model>
+
+    <!-- ⭐ ESTRELLA PRINCIPAL -->
+    <a-image id="portal"
+      src="#estrella"
+      position="0 1 3"
+      scale="0.4 0.4 0.4"
+      class="clickable"
+
+      animation="property: position; dir: alternate; dur: 1200; loop: true; to: 0 1.4 3"
+
+      animation__hover="startEvents: mouseenter; property: scale; to: 0.7 0.7 0.7; dur: 300"
+      animation__leave="startEvents: mouseleave; property: scale; to: 0.4 0.4 0.4; dur: 300"
+
+      event-set__enter="_event: mouseenter; animation.paused: true"
+      event-set__leave="_event: mouseleave; animation.paused: false"
+      
+      sound="src: #hover; on: mouseenter; volume: 1"
+    >
+    </a-image>
+
+    <!-- CÁMARA + CURSOR -->
+    <a-camera>
+
+      <a-cursor 
+        fuse="true"
+        fuse-timeout="1000"
+        material="color: white; shader: flat"
+        geometry="primitive: ring; radiusInner: 0.01; radiusOuter: 0.02">
+      </a-cursor>
+
+      <a-entity id="ui-label" position="3 -1.3 -2">
+
+        <!-- RECTÁNGULO NEGRO -->
+        <a-plane 
+          id="barra"
+          width="2"
+          height="0.4"
+          color="black"
+          opacity="0.6"
+
+          position="0 0 0"
+
+          animation__in="property: position; from: 2 0 0; to: 0 0 0; dur: 800; easing: easeOutQuad"
+          animation__out="property: position; to: 2 0 0; dur: 800; easing: easeInQuad; delay: 6000">
+        </a-plane>
+
+        <!-- TEXTO -->
+        <a-text 
+          id="textoLugar"
+          value="Apacheta Chucura"
+          position="-0.9 0 0.01"
+          align="left"
+          color="white"
+          opacity="0"
+          width="2"
+
+          animation__fadein="property: opacity; from: 0; to: 1; dur: 1000; delay: 00"
+          animation__fadeout="property: opacity; from: 1; to: 0; dur: 800; delay: 5000">
+        </a-text>
+
+      </a-entity>
+
+      <!-- ================= HUD PLANTAS ================= -->
+
+      <a-entity id="hudPlantas" position="-2 0.7 -1.5">
+
+        <!-- ================= BROMELIA ================= -->
+
+        <a-plane
+          width="0.5"
+          height="0.5"
+          color="black"
+          opacity="0.6"
+          position="0 0 0">
+        </a-plane>
+
+        <a-image
+          src="#pla1"
+          position="0 0 0.01"
+          scale="0.3 0.3 0.3">
+        </a-image>
+
+        <a-text
+          id="txtPla1"
+          value="0"
+          position="-0.03 -0.2 0.02"
+          color="white"
+          width="2">
+        </a-text>
+
+
+
+        <!-- ================= ORQUIDEA ================= -->
+
+        <a-plane
+          width="0.5"
+          height="0.5"
+          color="black"
+          opacity="0.6"
+          position="0 -0.7 0">
+        </a-plane>
+
+        <a-image
+          src="#pla2"
+          position="0 -0.7 0.01"
+          scale="0.3 0.3 0.3">
+        </a-image>
+
+        <a-text
+          id="txtPla2"
+          value="0"
+          position="-0.03 -0.9 0.02"
+          color="white"
+          width="2">
+        </a-text>
+
+
+
+        <!-- ================= AGUACATILLO ================= -->
+
+        <a-plane
+          width="0.5"
+          height="0.5"
+          color="black"
+          opacity="0.6"
+          position="0 -1.4 0">
+        </a-plane>
+
+        <a-image
+          src="#pla3"
+          position="0 -1.4 0.01"
+          scale="0.3 0.3 0.3">
+        </a-image>
+
+        <a-text
+          id="txtPla3"
+          value="0"
+          position="-0.03 -1.58 0.02"
+          color="white"
+          width="2">
+        </a-text>
+
+      </a-entity>
+
+    </a-camera>
+  </a-scene>
+
+  <!-- ================= SCRIPT GENERAL ================= -->
+
+  <script>
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+      // ==================================================
+      // VARIABLES
+      // ==================================================
+
+      const portal = document.querySelector("#portal");
+
+      const jukumari = document.querySelector("#jukumari");
+      const jochi = document.querySelector("#jochi");
+      const tunqui = document.querySelector("#tunqui");
+
+      const panelJukumari = document.querySelector("#panelJukumari");
+      const panelJochi = document.querySelector("#panelJochi");
+      const panelTunqui = document.querySelector("#panelTunqui");
+
+
+
+      // ==================================================
+      // BOTONES ENCARIÑAR
+      // ==================================================
+
+      const btnJochi = document.querySelector("#btnJochi");
+      const btnTunqui = document.querySelector("#btnTunqui");
+      const btnJucumari = document.querySelector("#btnJucumari");
+
+
+
+      // ==================================================
+      // PLANTAS
+      // ==================================================
+
+      let contadorPla1 = 0; // Bromelia
+      let contadorPla2 = 0; // Orquidea
+      let contadorPla3 = 0; // Aguacatillo
+
+      const bromelia = document.querySelector("#bromelia");
+      const orquidea = document.querySelector("#orquidea");
+      const aguacatillo = document.querySelector("#aguacatillo");
+
+      const txtPla1 = document.querySelector("#txtPla1");
+      const txtPla2 = document.querySelector("#txtPla2");
+      const txtPla3 = document.querySelector("#txtPla3");
+
+
+
+      // ==================================================
+      // AUDIOS
+      // ==================================================
+
+      const audioEspecial = document.querySelector("#especial");
+
+      const audioJochiMal = document.querySelector("#jochimal");
+      const audioTunquiMal = document.querySelector("#tunquimal");
+      const audioJucumariMal = document.querySelector("#jucumarimal");
+
+
+
+      // ==================================================
+      // VOLVER A ESCENA 1
+      // ==================================================
+
+      portal.addEventListener("click", () => {
+
+        window.location.href = "escena1.html";
+
+      });
+
+
+
+      // ==================================================
+      // MOSTRAR / OCULTAR PANELES
+      // ==================================================
+
+      jukumari.addEventListener("click", () => {
+
+        panelJukumari.setAttribute(
+          "visible",
+          !panelJukumari.getAttribute("visible")
+        );
+
+      });
+
+
+
+      jochi.addEventListener("click", () => {
+
+        panelJochi.setAttribute(
+          "visible",
+          !panelJochi.getAttribute("visible")
+        );
+
+      });
+
+
+
+      tunqui.addEventListener("click", () => {
+
+        panelTunqui.setAttribute(
+          "visible",
+          !panelTunqui.getAttribute("visible")
+        );
+
+      });
+
+
+
+      // ==================================================
+      // FUNCIONES DE APARICION
+      // ==================================================
+
+      function aparecerBromelia() {
+
+        bromelia.setAttribute("visible", true);
+
+      }
+
+
+
+      function aparecerAguacatillo() {
+
+        aguacatillo.setAttribute("visible", true);
+
+      }
+
+
+
+      function aparecerOrquidea() {
+
+        orquidea.setAttribute("visible", true);
+
+      }
+
+
+
+      // ==================================================
+      // RECOLECCION DE PLANTAS
+      // ==================================================
+
+      bromelia.addEventListener("click", () => {
+
+        bromelia.setAttribute("visible", false);
+
+        contadorPla1++;
+
+        txtPla1.setAttribute("value", contadorPla1);
+
+
+
+        setTimeout(() => {
+
+          aparecerAguacatillo();
+
+        }, 10000);
+
+      });
+
+
+
+      aguacatillo.addEventListener("click", () => {
+
+        aguacatillo.setAttribute("visible", false);
+
+        contadorPla3++;
+
+        txtPla3.setAttribute("value", contadorPla3);
+
+
+
+        setTimeout(() => {
+
+          aparecerOrquidea();
+
+        }, 10000);
+
+      });
+
+
+
+      orquidea.addEventListener("click", () => {
+
+        orquidea.setAttribute("visible", false);
+
+        contadorPla2++;
+
+        txtPla2.setAttribute("value", contadorPla2);
+
+
+
+        setTimeout(() => {
+
+          aparecerBromelia();
+
+        }, 10000);
+
+      });
+
+
+
+      // ==================================================
+      // INICIO DEL CICLO
+      // ==================================================
+
+      aparecerBromelia();
+
+
+
+      // ==================================================
+      // ENCARIÑAR JOCHI
+      // ==================================================
+
+      const modeloJochi = jochi.querySelector("a-gltf-model");
+      const modeloTunqui = tunqui.querySelector("a-gltf-model");
+      const modeloJukumari = jukumari.querySelector("a-gltf-model");
+
+      btnJochi.addEventListener("click", () => {
+
+        if (contadorPla1 > 0) {
+
+          contadorPla1--;
+
+          txtPla1.setAttribute("value", contadorPla1);
+
+
+
+          // AUDIO
+          audioEspecial.play();
+
+
+
+          // PAUSAR REBOTE
+          jochi.components.animation.pause();
+
+          // LIMPIAR ANIMACIONES ANTERIORES
+          modeloJochi.removeAttribute("animation__especial");
+          jochi.removeAttribute("animation__salto");
+
+          // GIRO
+          modeloJochi.setAttribute("animation__especial", `
+            property: rotation;
+            from: 0 90 0;
+            to: 0 810 0;
+            dur: 3000;
+            easing: easeInOutQuad;
+          `);
+
+
+
+          // SALTO
+          jochi.setAttribute("animation__salto", `
+            property: position;
+            from: -2 0 3;
+            to: -2 2 3;
+            dir: alternate;
+            loop: 2;
+            dur: 700;
+            easing: easeInOutQuad;
+          `);
+
+
+
+          // RESTAURAR
+          setTimeout(() => {
+
+            modeloJochi.setAttribute("rotation", "0 90 0");
+
+            jochi.setAttribute("position", "-2 0 3");
+
+            jochi.components.animation.play();
+
+          }, 3000);
+
+        } else {
+
+          audioJochiMal.play();
+
+        }
+
+      });
+
+
+
+      // ==================================================
+      // ENCARIÑAR TUNQUI
+      // ==================================================
+
+      btnTunqui.addEventListener("click", () => {
+
+        if (contadorPla2 > 0) {
+
+          contadorPla2--;
+
+          txtPla2.setAttribute("value", contadorPla2);
+
+
+
+          // AUDIO
+          audioEspecial.play();
+
+
+
+          // PAUSAR REBOTE
+          tunqui.components.animation.pause();
+
+
+
+          // LIMPIAR ANIMACIONES
+          modeloTunqui.removeAttribute("animation__especial");
+          tunqui.removeAttribute("animation__subida");
+
+
+
+          // GIRO
+          modeloTunqui.setAttribute("animation__especial", `
+            property: rotation;
+            from: 0 260 0;
+            to: 0 980 0;
+            dur: 3000;
+            easing: easeInOutQuad;
+          `);
+
+
+
+          // SALTO
+          tunqui.setAttribute("animation__subida", `
+            property: position;
+            from: 5 0 3;
+            to: 5 2 3;
+            dir: alternate;
+            loop: 2;
+            dur: 700;
+            easing: easeInOutQuad;
+          `);
+
+
+
+          // RESTAURAR
+          setTimeout(() => {
+
+            modeloTunqui.setAttribute("rotation", "0 260 0");
+
+            tunqui.setAttribute("position", "5 0 3");
+
+            tunqui.components.animation.play();
+
+          }, 3000);
+
+        } else {
+
+          audioTunquiMal.play();
+
+        }
+
+      });
+
+
+
+      // ==================================================
+      // ENCARIÑAR JUKUMARI
+      // ==================================================
+
+      btnJucumari.addEventListener("click", () => {
+
+        if (contadorPla3 > 0) {
+
+          contadorPla3--;
+
+          txtPla3.setAttribute("value", contadorPla3);
+
+
+
+          // AUDIO
+          audioEspecial.play();
+
+
+
+          // PAUSAR REBOTE
+          jukumari.components.animation.pause();
+
+
+
+          // LIMPIAR ANIMACIONES
+          modeloJukumari.removeAttribute("animation__especial");
+          jukumari.removeAttribute("animation__subida");
+
+
+
+          // GIRO
+          modeloJukumari.setAttribute("animation__especial", `
+            property: rotation;
+            from: 0 180 0;
+            to: 0 900 0;
+            dur: 3500;
+            easing: easeInOutQuad;
+          `);
+
+
+
+          // SALTO
+          jukumari.setAttribute("animation__subida", `
+            property: position;
+            from: 0 0 -6;
+            to: 0 3 -6;
+            dir: alternate;
+            loop: 2;
+            dur: 900;
+            easing: easeInOutQuad;
+          `);
+
+
+
+          // RESTAURAR
+          setTimeout(() => {
+
+            modeloJukumari.setAttribute("rotation", "0 180 0");
+
+            jukumari.setAttribute("position", "0 0 -6");
+
+            jukumari.components.animation.play();
+
+          }, 3500);
+
+        } else {
+
+          audioJucumariMal.play();
+
+        }
+
+      });
+
+    });
+
+  </script>
+
+
+
+</body>
+</html>

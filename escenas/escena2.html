@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Escena 360</title>
+
+  <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+</head>
+
+<body>
+
+  <a-scene>
+    <div id="pantallaTransicion" style="
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s;
+      z-index: 9999;
+    ">
+  <div id="mensajeTransicion">Cargando...</div>
+</div>
+
+    <!-- ================= ASSETS ================= -->
+
+    <a-assets>
+
+      <!-- IMAGENES -->
+      <img id="lugar2" src="/assets/img360/lugar2.jpg">
+
+      <img id="estrella" src="/assets/icon/estrella.png">
+
+      <img id="iconEscena" src="/assets/icon/escena.png">
+      <img id="iconAnimales" src="/assets/icon/animales.png">
+      <img id="iconColeccion" src="/assets/icon/coleccion.png">
+      <img id="iconSalir" src="/assets/icon/salir.png">
+
+      <img id="iconFauna" src="/assets/icon/flora.png">
+      <img id="iconVolver" src="/assets/icon/volver.png">
+
+      <!-- MODELOS -->
+      <a-asset-item
+        id="orquideaModel"
+        src="/assets/models/orquidea.glb">
+      </a-asset-item>
+
+      <!-- AUDIOS -->
+      <audio id="ambiente" src="/assets/audio/ambiente.mp3"></audio>
+      <audio id="hover" src="/assets/audio/hover.mp3"></audio>
+
+    </a-assets>
+
+
+
+    <!-- ================= SONIDO AMBIENTE ================= -->
+
+    <a-entity
+      sound="src: #ambiente; autoplay: true; loop: true; volume: 0.5">
+    </a-entity>
+
+
+
+    <!-- ================= SKY ================= -->
+
+    <a-sky src="#lugar2"></a-sky>
+
+
+
+    <!-- ================= TEXTO ================= -->
+
+    <a-text
+      value="Bienvenido al lugar turistico"
+      position="0 2 -3"
+      align="center"
+      color="white"
+      opacity="0"
+      font="https://cdn.aframe.io/fonts/mozillavr.fnt"
+
+      animation__fadein="
+      property: opacity;
+      from: 0;
+      to: 1;
+      dur: 1500;
+      delay: 500"
+
+      animation__fadeout="
+      property: opacity;
+      from: 1;
+      to: 0;
+      dur: 1500;
+      delay: 7000">
+    </a-text>
+
+
+
+    <!-- ================= ESTRELLA ================= -->
+
+    <a-image id="portal"
+      src="#estrella"
+      position="0 1 -2.5"
+      scale="0.4 0.4 0.4"
+      class="clickable"
+
+      animation="
+      property: position;
+      dir: alternate;
+      dur: 1200;
+      loop: true;
+      to: 0 1.4 -2.5"
+
+      animation__hover="
+      startEvents: mouseenter;
+      property: scale;
+      to: 0.7 0.7 0.7;
+      dur: 300"
+
+      animation__leave="
+      startEvents: mouseleave;
+      property: scale;
+      to: 0.4 0.4 0.4;
+      dur: 300"
+
+      event-set__enter="_event: mouseenter; animation.paused: true"
+      event-set__leave="_event: mouseleave; animation.paused: false"
+
+      sound="src: #hover; on: mouseenter; volume: 1">
+    </a-image>
+
+
+
+    <!-- ================= MENU PRINCIPAL ================= -->
+
+    <a-entity id="menuVR" visible="false">
+
+      <!-- ESCENAS -->
+      <a-entity
+        id="btnEscenas"
+        class="menu-item clickable"
+        position="-1.5 2.2 -2.8"
+
+        animation__hover="
+        startEvents: mouseenter;
+        property: scale;
+        to: 1.2 1.2 1.2;
+        dur: 200"
+
+        animation__leave="
+        startEvents: mouseleave;
+        property: scale;
+        to: 1 1 1;
+        dur: 200">
+
+        <a-plane
+          width="1.3"
+          height="1.1"
+          color="black"
+          opacity="0.65">
+        </a-plane>
+
+        <a-image
+          src="#iconEscena"
+          position="0 0.18 0.01"
+          scale="0.4 0.4 0.4">
+        </a-image>
+
+        <a-text
+          value="Escenas"
+          position="-0.38 -0.35 0.01"
+          width="2.5"
+          color="white">
+        </a-text>
+
+      </a-entity>
+
+      <!-- ANIMALES -->
+      <a-entity
+        id="btnAnimales"
+        class="menu-item clickable"
+        position="1.5 2.2 -2.8"
+
+        animation__hover="
+        startEvents: mouseenter;
+        property: scale;
+        to: 1.2 1.2 1.2;
+        dur: 200"
+
+        animation__leave="
+        startEvents: mouseleave;
+        property: scale;
+        to: 1 1 1;
+        dur: 200">
+
+        <a-plane
+          width="1.3"
+          height="1.1"
+          color="black"
+          opacity="0.65">
+        </a-plane>
+
+        <a-image
+          src="#iconAnimales"
+          position="0 0.18 0.01"
+          scale="0.4 0.4 0.4">
+          sound="src: #hover; on: mouseenter; volume: 1"
+        </a-image>
+
+        <a-text
+          value="Animales"
+          position="-0.42 -0.35 0.01"
+          width="2.5"
+          color="white">
+        </a-text>
+
+      </a-entity>
+
+
+
+      <!-- COLECCION -->
+      <a-entity
+        id="btnColeccion"
+        class="menu-item clickable"
+        position="-1.5 0.8 -2.8"
+
+        animation__hover="
+        startEvents: mouseenter;
+        property: scale;
+        to: 1.2 1.2 1.2;
+        dur: 200"
+
+        animation__leave="
+        startEvents: mouseleave;
+        property: scale;
+        to: 1 1 1;
+        dur: 200">
+
+        <a-plane
+          width="1.3"
+          height="1.1"
+          color="black"
+          opacity="0.65">
+        </a-plane>
+
+        <a-image
+          src="#iconColeccion"
+          position="0 0.18 0.01"
+          scale="0.4 0.4 0.4">
+        </a-image>
+
+        <a-text
+          value="Coleccion"
+          position="-0.45 -0.35 0.01"
+          width="2.3"
+          color="white">
+        </a-text>
+
+      </a-entity>
+
+
+
+      <!-- SALIR -->
+      <a-entity
+        id="btnSalir"
+        class="menu-item clickable"
+        position="1.5 0.8 -2.8"
+
+        animation__hover="
+        startEvents: mouseenter;
+        property: scale;
+        to: 1.2 1.2 1.2;
+        dur: 200"
+
+        animation__leave="
+        startEvents: mouseleave;
+        property: scale;
+        to: 1 1 1;
+        dur: 200">
+
+        <a-plane
+          width="1.3"
+          height="1.1"
+          color="black"
+          opacity="0.65">
+        </a-plane>
+
+        <a-image
+          src="#iconSalir"
+          position="0 0.18 0.01"
+          scale="0.4 0.4 0.4">
+        </a-image>
+
+        <a-text
+          value="Salir"
+          position="-0.22 -0.35 0.01"
+          width="2.5"
+          color="white">
+        </a-text>
+
+      </a-entity>
+
+    </a-entity>
+
+
+
+    <!-- ================= MENU COLECCION ================= -->
+
+    <a-entity id="menuColeccionVR" visible="false">
+      <!-- ========================================= -->
+      <!-- SUBMENU FAUNA -->
+      <!-- ========================================= -->
+
+      <a-entity
+        id="subFauna"
+        visible="false"
+        position="-4 1.5 0"
+        rotation="0 90 0">
+
+        <!-- ========= ANIMAL 1 ========= -->
+        <a-entity
+          class="menu-item clickable"
+          position="0 1.4 0"
+
+          animation__hover="
+          startEvents: mouseenter;
+          property: scale;
+          to: 1.05 1.05 1.05;
+          dur: 200"
+
+          animation__leave="
+          startEvents: mouseleave;
+          property: scale;
+          to: 1 1 1;
+          dur: 200">
+
+          <!-- PANEL -->
+          <a-plane
+            width="3.5"
+            height="0.9"
+            color="black"
+            opacity="0.75">
+          </a-plane>
+
+          <!-- IMAGEN -->
+          <a-image
+            src="/assets/fauna/oso.png"
+            position="-1.2 0 0.01"
+            width="0.65"
+            height="0.65">
+          </a-image>
+
+          <!-- TITULO -->
+          <a-text
+            value="OSO ANDINO"
+            position="-0.65 0.2 0.01"
+            width="2.2"
+            color="#FFD54F">
+          </a-text>
+
+          <!-- DESCRIPCION -->
+          <a-text
+            value="Habita los bosques de Cotapata y ayuda al equilibrio del ecosistema."
+            position="-0.65 -0.08 0.01"
+            width="2"
+            wrap-count="34"
+            color="white">
+          </a-text>
+
+        </a-entity>
+
+
+
+        <!-- ========= ANIMAL 2 ========= -->
+        <a-entity
+          class="menu-item clickable"
+          position="0 0 0"
+
+          animation__hover="
+          startEvents: mouseenter;
+          property: scale;
+          to: 1.05 1.05 1.05;
+          dur: 200"
+
+          animation__leave="
+          startEvents: mouseleave;
+          property: scale;
+          to: 1 1 1;
+          dur: 200">
+
+          <a-plane
+            width="3.5"
+            height="0.9"
+            color="black"
+            opacity="0.75">
+          </a-plane>
+
+          <a-image
+            src="/assets/fauna/tucan.png"
+            position="-1.2 0 0.01"
+            width="0.65"
+            height="0.65">
+          </a-image>
+
+          <a-text
+            value="TUCAN ANDINO"
+            position="-0.65 0.2 0.01"
+            width="2.2"
+            color="#FFD54F">
+          </a-text>
+
+          <a-text
+            value="Ave colorida que dispersa semillas y protege los bosques."
+            position="-0.65 -0.08 0.01"
+            width="2"
+            wrap-count="34"
+            color="white">
+          </a-text>
+
+        </a-entity>
+
+
+
+        <!-- ========= ANIMAL 3 ========= -->
+        <a-entity
+          class="menu-item clickable"
+          position="0 -1.4 0"
+
+          animation__hover="
+          startEvents: mouseenter;
+          property: scale;
+          to: 1.05 1.05 1.05;
+          dur: 200"
+
+          animation__leave="
+          startEvents: mouseleave;
+          property: scale;
+          to: 1 1 1;
+          dur: 200">
+
+          <a-plane
+            width="3.5"
+            height="0.9"
+            color="black"
+            opacity="0.75">
+          </a-plane>
+
+          <a-image
+            src="/assets/fauna/puma.png"
+            position="-1.2 0 0.01"
+            width="0.65"
+            height="0.65">
+          </a-image>
+
+          <a-text
+            value="PUMA"
+            position="-0.65 0.2 0.01"
+            width="2.2"
+            color="#FFD54F">
+          </a-text>
+
+          <a-text
+            value="Depredador clave que mantiene el balance natural del parque."
+            position="-0.65 -0.08 0.01"
+            width="2"
+            wrap-count="34"
+            color="white">
+          </a-text>
+
+        </a-entity>
+
+      </a-entity>
+
+      <!-- ========================================= -->
+      <!-- SUBMENU FLORA -->
+      <!-- ========================================= -->
+
+      <a-entity
+        id="subFlora"
+        visible="false"
+        position="4 1.5 0"
+        rotation="0 -90 0">
+
+        <!-- ========= FLORA 1 ========= -->
+        <a-entity
+          class="menu-item clickable"
+          position="0 1.4 0"
+
+          animation__hover="
+          startEvents: mouseenter;
+          property: scale;
+          to: 1.05 1.05 1.05;
+          dur: 200"
+
+          animation__leave="
+          startEvents: mouseleave;
+          property: scale;
+          to: 1 1 1;
+          dur: 200">
+
+          <!-- PANEL -->
+          <a-plane
+            width="3.5"
+            height="0.9"
+            color="black"
+            opacity="0.75">
+          </a-plane>
+
+          <!-- IMAGEN -->
+          <a-image
+            src="/assets/flora/orquidea.png"
+            position="-1.2 0 0.01"
+            width="0.65"
+            height="0.65">
+          </a-image>
+
+          <!-- TITULO -->
+          <a-text
+            value="ORQUIDEA"
+            position="-0.65 0.2 0.01"
+            width="2.2"
+            color="#81C784">
+          </a-text>
+
+          <!-- DESCRIPCION -->
+          <a-text
+            value="Flor emblemática de Cotapata, importante para insectos y aves."
+            position="-0.65 -0.08 0.01"
+            width="2"
+            wrap-count="34"
+            color="white">
+          </a-text>
+
+        </a-entity>
+
+
+
+        <!-- ========= FLORA 2 ========= -->
+        <a-entity
+          class="menu-item clickable"
+          position="0 0 0"
+
+          animation__hover="
+          startEvents: mouseenter;
+          property: scale;
+          to: 1.05 1.05 1.05;
+          dur: 200"
+
+          animation__leave="
+          startEvents: mouseleave;
+          property: scale;
+          to: 1 1 1;
+          dur: 200">
+
+          <a-plane
+            width="3.5"
+            height="0.9"
+            color="black"
+            opacity="0.75">
+          </a-plane>
+
+          <a-image
+            src="/assets/flora/helecho.png"
+            position="-1.2 0 0.01"
+            width="0.65"
+            height="0.65">
+          </a-image>
+
+          <a-text
+            value="HELECHO GIGANTE"
+            position="-0.65 0.2 0.01"
+            width="2.2"
+            color="#81C784">
+          </a-text>
+
+          <a-text
+            value="Ayuda a mantener la humedad de los bosques nublados."
+            position="-0.65 -0.08 0.01"
+            width="2"
+            wrap-count="34"
+            color="white">
+          </a-text>
+
+        </a-entity>
+
+
+
+        <!-- ========= FLORA 3 ========= -->
+        <a-entity
+          class="menu-item clickable"
+          position="0 -1.4 0"
+
+          animation__hover="
+          startEvents: mouseenter;
+          property: scale;
+          to: 1.05 1.05 1.05;
+          dur: 200"
+
+          animation__leave="
+          startEvents: mouseleave;
+          property: scale;
+          to: 1 1 1;
+          dur: 200">
+
+          <a-plane
+            width="3.5"
+            height="0.9"
+            color="black"
+            opacity="0.75">
+          </a-plane>
+
+          <a-image
+            src="/assets/flora/bromelia.png"
+            position="-1.2 0 0.01"
+            width="0.65"
+            height="0.65">
+          </a-image>
+
+          <a-text
+            value="BROMELIA"
+            position="-0.65 0.2 0.01"
+            width="2.2"
+            color="#81C784">
+          </a-text>
+
+          <a-text
+            value="Planta tropical que almacena agua y refugia pequeños animales."
+            position="-0.65 -0.08 0.01"
+            width="2"
+            wrap-count="34"
+            color="white">
+          </a-text>
+
+        </a-entity>
+
+      </a-entity>
+
+      <!-- ANIMALES -->
+      <a-entity
+        id="btnColeccionAnimales"
+        class="menu-item clickable"
+        position="-2.5 1.5 -2.5"
+        rotation="0 45 0"
+
+        animation__hover="
+        startEvents: mouseenter;
+        property: scale;
+        to: 1.2 1.2 1.2;
+        dur: 200"
+
+        animation__leave="
+        startEvents: mouseleave;
+        property: scale;
+        to: 1 1 1;
+        dur: 200">
+
+        <a-plane
+          width="1.3"
+          height="1.1"
+          color="black"
+          opacity="0.65">
+        </a-plane>
+
+        <a-image
+          src="#iconAnimales"
+          position="0 0.18 0.01"
+          scale="0.4 0.4 0.4">
+        </a-image>
+
+        <a-text
+          value="Fauna"
+          position="-0.42 -0.35 0.01"
+          width="2.5"
+          color="white">
+        </a-text>
+
+      </a-entity>
+
+      <!-- FLORA -->
+      <a-entity
+        id="btnFauna"
+        class="menu-item clickable"
+        position="2.5 1.5 -2.5"
+        rotation="0 -45 0"
+
+        animation__hover="
+        startEvents: mouseenter;
+        property: scale;
+        to: 1.2 1.2 1.2;
+        dur: 200"
+
+        animation__leave="
+        startEvents: mouseleave;
+        property: scale;
+        to: 1 1 1;
+        dur: 200">
+
+        <a-plane
+          width="1.3"
+          height="1.1"
+          color="black"
+          opacity="0.65">
+        </a-plane>
+
+        <a-image
+          src="#iconFauna"
+          position="0 0.18 0.01"
+          scale="0.4 0.4 0.4">
+        </a-image>
+
+        <a-text
+          value="Flora"
+          position="-0.28 -0.35 0.01"
+          width="2.5"
+          color="white">
+        </a-text>
+
+      </a-entity>
+
+
+
+      <!-- VOLVER -->
+      <a-entity
+        id="btnVolverColeccion"
+        class="menu-item clickable"
+        position="0 2.5 -2.5"
+
+        animation__hover="
+        startEvents: mouseenter;
+        property: scale;
+        to: 1.2 1.2 1.2;
+        dur: 200"
+
+        animation__leave="
+        startEvents: mouseleave;
+        property: scale;
+        to: 1 1 1;
+        dur: 200">
+
+        <a-plane
+          width="1.3"
+          height="1.1"
+          color="black"
+          opacity="0.65">
+        </a-plane>
+
+        <a-image
+          src="#iconVolver"
+          position="0 0.18 0.01"
+          scale="0.4 0.4 0.4">
+        </a-image>
+
+        <a-text
+          value="Volver"
+          position="-0.28 -0.35 0.01"
+          width="2.5"
+          color="white">
+        </a-text>
+
+      </a-entity>
+
+    </a-entity>
+
+
+
+    <!-- ================= CAMARA ================= -->
+
+    <a-camera>
+
+      <a-cursor
+          fuse="true"
+          fuse-timeout="2000"
+          raycaster="far: 1000000; interval: 100"
+          material="color: white; shader: flat"
+          geometry="primitive: ring; radiusInner: 0.01; radiusOuter: 0.02">
+      </a-cursor>
+
+
+
+      <!-- LABEL -->
+      <a-entity id="ui-label" position="3 -1.3 -2">
+
+        <a-plane
+          width="2"
+          height="0.4"
+          color="black"
+          opacity="0.6"
+
+          animation__in="
+          property: position;
+          from: 2 0 0;
+          to: 0 0 0;
+          dur: 800"
+
+          animation__out="
+          property: position;
+          to: 2 0 0;
+          dur: 800;
+          delay: 6000">
+        </a-plane>
+
+        <a-text
+          value="Apacheta Chucura"
+          position="-0.9 0 0.01"
+          align="left"
+          color="white"
+          opacity="0"
+          width="2"
+
+          animation__fadein="
+          property: opacity;
+          from: 0;
+          to: 1;
+          dur: 1000"
+
+          animation__fadeout="
+          property: opacity;
+          from: 1;
+          to: 0;
+          dur: 800;
+          delay: 5000">
+        </a-text>
+
+      </a-entity>
+
+    </a-camera>
+
+  </a-scene>
+
+
+
+  <!-- ================= SCRIPT ================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+  function cambiarEscenaConMensaje(url, mensaje) {
+
+  const pantalla = document.getElementById("pantallaTransicion");
+  const texto = document.getElementById("mensajeTransicion");
+
+  texto.innerText = mensaje;
+
+  pantalla.style.opacity = "1";
+
+  setTimeout(() => {
+    window.location.href = url;
+  }, 4000);
+}
+
+  const portal = document.querySelector("#portal");
+
+  const menuVR = document.querySelector("#menuVR");
+  const menuColeccionVR = document.querySelector("#menuColeccionVR");
+
+  const btnEscenas = document.querySelector("#btnEscenas");
+  const btnSalir = document.querySelector("#btnSalir");
+
+  const btnColeccion = document.querySelector("#btnColeccion");
+  const btnVolverColeccion = document.querySelector("#btnVolverColeccion");
+  const btnFauna = document.querySelector("#btnColeccionAnimales");
+  const btnFlora = document.querySelector("#btnFauna");
+
+  const subFauna = document.querySelector("#subFauna");
+  const subFlora = document.querySelector("#subFlora");
+
+  let abiertoFauna = false;
+  let abiertoFlora = false;
+
+  let timerFauna;
+  let timerFlora;
+
+  let abierto = false;
+  let timer;
+
+
+
+  // =========================================
+  // FUNCIONES AUXILIARES
+  // =========================================
+
+  function activarClicksMenuVR() {
+
+    document.querySelectorAll("#menuVR .menu-item").forEach(btn => {
+
+      btn.classList.add("clickable");
+
+    });
+
+  }
+
+  function desactivarClicksMenuVR() {
+
+    document.querySelectorAll("#menuVR .menu-item").forEach(btn => {
+
+      btn.classList.remove("clickable");
+
+    });
+
+  }
+
+  function activarClicksColeccion() {
+
+    document.querySelectorAll("#menuColeccionVR .menu-item").forEach(btn => {
+
+      btn.classList.add("clickable");
+
+    });
+
+  }
+
+  function desactivarClicksColeccion() {
+
+    document.querySelectorAll("#menuColeccionVR .menu-item").forEach(btn => {
+
+      btn.classList.remove("clickable");
+
+    });
+
+  }
+
+
+
+  // =========================================
+  // MENU PRINCIPAL
+  // =========================================
+
+  portal.addEventListener("mouseenter", () => {
+
+    timer = setTimeout(() => {
+
+      if (!abierto) {
+
+        menuVR.setAttribute("visible", true);
+
+        activarClicksMenuVR();
+
+        abierto = true;
+
+      } else {
+
+        menuVR.setAttribute("visible", false);
+        menuColeccionVR.setAttribute("visible", false);
+
+        desactivarClicksMenuVR();
+        desactivarClicksColeccion();
+
+        abierto = false;
+
+      }
+
+    }, 2000);
+
+  });
+
+  portal.addEventListener("mouseleave", () => {
+
+    clearTimeout(timer);
+
+  });
+
+
+
+  // =========================================
+  // ESCENAS
+  // =========================================
+
+  btnEscenas.addEventListener("mouseenter", () => {
+
+    timer = setTimeout(() => {
+
+      cambiarEscenaConMensaje("escena3.html", "“María Auxiliadora nos enseña a vivir con sencillez y a valorar la belleza de la naturaleza.” — Inspirado en María Auxiliadora");
+
+    }, 3000);
+
+  });
+
+  btnEscenas.addEventListener("mouseleave", () => {
+
+    clearTimeout(timer);
+
+  });
+
+
+
+  // =========================================
+  // SALIR
+  // =========================================
+
+  btnSalir.addEventListener("mouseenter", () => {
+
+    timer = setTimeout(() => {
+
+      window.location.href = "../index.html";
+
+    }, 2000);
+
+  });
+
+  btnSalir.addEventListener("mouseleave", () => {
+
+    clearTimeout(timer);
+
+  });
+
+
+
+  // =========================================
+  // COLECCION
+  // =========================================
+
+  btnColeccion.addEventListener("mouseenter", () => {
+
+    timer = setTimeout(() => {
+
+      // OCULTAR MENU PRINCIPAL
+      menuVR.setAttribute("visible", false);
+
+      // DESACTIVAR BOTONES MENU PRINCIPAL
+      desactivarClicksMenuVR();
+
+      // MOSTRAR MENU COLECCION
+      menuColeccionVR.setAttribute("visible", true);
+
+      // ACTIVAR BOTONES COLECCION
+      activarClicksColeccion();
+
+    }, 2000);
+
+  });
+
+  btnColeccion.addEventListener("mouseleave", () => {
+
+    clearTimeout(timer);
+
+  });
+
+
+
+  // =========================================
+  // VOLVER COLECCION
+  // =========================================
+  // =========================================
+  // SUBMENU FAUNA
+  // =========================================
+
+  btnFauna.addEventListener("mouseenter", () => {
+
+    timerFauna = setTimeout(() => {
+
+      if (!abiertoFauna) {
+
+        subFauna.setAttribute("visible", true);
+        abiertoFauna = true;
+
+      } else {
+
+        subFauna.setAttribute("visible", false);
+        abiertoFauna = false;
+
+      }
+
+    }, 2000);
+
+  });
+
+  btnFauna.addEventListener("mouseleave", () => {
+
+    clearTimeout(timerFauna);
+
+  });
+
+
+  // =========================================
+  // SUBMENU FLORA
+  // =========================================
+
+  btnFlora.addEventListener("mouseenter", () => {
+
+    timerFlora = setTimeout(() => {
+
+      if (!abiertoFlora) {
+
+        subFlora.setAttribute("visible", true);
+        abiertoFlora = true;
+
+      } else {
+
+        subFlora.setAttribute("visible", false);
+        abiertoFlora = false;
+
+      }
+
+    }, 2000);
+
+  });
+
+  btnFlora.addEventListener("mouseleave", () => {
+
+    clearTimeout(timerFlora);
+
+  });
+
+    btnVolverColeccion.addEventListener("mouseenter", () => {
+
+      timer = setTimeout(() => {
+
+        // OCULTAR COLECCION
+        menuColeccionVR.setAttribute("visible", false);
+
+        // DESACTIVAR BOTONES COLECCION
+        desactivarClicksColeccion();
+
+        // MOSTRAR MENU PRINCIPAL
+        menuVR.setAttribute("visible", true);
+
+        // ACTIVAR BOTONES MENU PRINCIPAL
+        activarClicksMenuVR();
+
+      }, 2000);
+
+    });
+
+    btnVolverColeccion.addEventListener("mouseleave", () => {
+
+      clearTimeout(timer);
+
+    });
+
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+
+    const btnAnimales = document.querySelector("#btnAnimales");
+
+    let timerAnimales;
+
+    // MIRAR 2 SEGUNDOS
+    btnAnimales.addEventListener("mouseenter", () => {
+
+      timerAnimales = setTimeout(() => {
+
+        window.location.href = "animalesAR.html";
+
+      }, 2000);
+
+    });
+
+    // CANCELAR SI DEJA DE MIRAR
+    btnAnimales.addEventListener("mouseleave", () => {
+
+      clearTimeout(timerAnimales);
+
+    });
+
+  });
+
+</script>
+
+
+
+</body>
+</html>

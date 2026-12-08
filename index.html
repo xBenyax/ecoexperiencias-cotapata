@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoExperiencias | Recorrido virtual del Parque Nacional Cotapata</title>
+  <meta name="description" content="Explora el Parque Nacional Cotapata (Bolivia) en 360°, con sonido ambiente, flora, fauna y un minijuego en 3D.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!---------------------------------->
+<!-- PORTADA                      -->
+<!---------------------------------->
+<header class="portada">
+  <span class="flota hoja h1" aria-hidden="true">🍃</span>
+  <span class="flota hoja h2" aria-hidden="true">🌿</span>
+  <span class="flota chispa c1" aria-hidden="true">✦</span>
+  <span class="flota chispa c2" aria-hidden="true">✦</span>
+  <div class="portada-texto">
+    <h1>Recorre Cotapata sin salir de casa</h1>
+    <p>Un viaje en 360° por el Parque Nacional Cotapata, en Bolivia: con el sonido del lugar, su flora, su fauna y un minijuego para hacer amigos.</p>
+    <a class="boton" href="escenas/escena1.html">Comenzar la experiencia</a>
+    <a class="boton-sec" href="#como-vivirla">Cómo vivirla</a>
+  </div>
+  <div class="portada-logo">
+    <div class="sol" aria-hidden="true"></div>
+    <img src="assets/img/logo1.png" alt="Logo de EcoExperiencias: un oso andino y un ave sobre las montañas" width="420" height="420">
+  </div>
+</header>
+
+<main>
+
+<!---------------------------------->
+<!-- SECCION QUE ES               -->
+<!---------------------------------->
+<section class="seccion centro aparece">
+  <h2>¿Qué es EcoExperiencias?</h2>
+  <p class="lead">Una experiencia web para dar a conocer el Parque Nacional Cotapata y promover su turismo. Todas las imágenes 360° fueron tomadas en el parque, y mientras exploras también aprendes sobre quienes viven ahí.</p>
+</section>
+
+<!---------------------------------->
+<!-- SECCION QUE VAS A ENCONTRAR  -->
+<!---------------------------------->
+<section class="seccion aparece">
+  <h2 class="centro">Qué vas a encontrar</h2>
+  <div class="tarjetas">
+    <article class="tarjeta">
+      <span class="icono">🏞️</span>
+      <h3>3 lugares para explorar</h3>
+      <p>Escenas reales del parque en 360°. Mira en todas direcciones como si estuvieras ahí.</p>
+    </article>
+    <article class="tarjeta">
+      <span class="icono">🎧</span>
+      <h3>Sonido del lugar</h3>
+      <p>Cada escena tiene su ambiente sonoro para que la experiencia se sienta completa.</p>
+    </article>
+    <article class="tarjeta">
+      <span class="icono">🌱</span>
+      <h3>Flora y fauna</h3>
+      <p>Conoce 3 plantas y 3 animales del parque, con información y modelos en 3D.</p>
+    </article>
+    <article class="tarjeta">
+      <span class="icono">🐻</span>
+      <h3>Minijuego en 3D</h3>
+      <p>Dale a cada animal la planta que le gusta. Cuando se encariña, tiene una animación y un sonido especiales.</p>
+    </article>
+  </div>
+</section>
+
+<!---------------------------------->
+<!-- SECCION COMO VIVIRLA         -->
+<!---------------------------------->
+<section class="seccion centro aparece" id="como-vivirla">
+  <h2>¿Cómo vivirla?</h2>
+  <p class="lead">Funciona en computadora y en celular, pero en el celular se disfruta más.</p>
+  <div class="pestanas" role="tablist">
+    <button class="pestana activa" role="tab" aria-selected="true" data-tab="pc">En computadora</button>
+    <button class="pestana" role="tab" aria-selected="false" data-tab="cel">En celular</button>
+    <button class="pestana" role="tab" aria-selected="false" data-tab="vr">Con gafas VR</button>
+  </div>
+  <div class="panel activo" id="tab-pc">
+    <span class="icono">🖱️</span>
+    <p>Arrastra con el mouse para mirar a tu alrededor y haz clic en los elementos para interactuar.</p>
+  </div>
+  <div class="panel" id="tab-cel">
+    <span class="icono">📱</span>
+    <p><strong>La forma recomendada.</strong> Mueve tu teléfono y la escena sigue tu movimiento, sin arrastrar con el dedo.</p>
+  </div>
+  <div class="panel" id="tab-vr">
+    <span class="icono">🥽</span>
+    <p>Pon tu celular en unas gafas de realidad virtual para celular y activa el modo VR: la pantalla se divide y exploras en inmersión.</p>
+  </div>
+  <a class="boton" href="escenas/escena1.html">Entrar a la experiencia</a>
+</section>
+
+</main>
+
+<!---------------------------------->
+<!-- PIE DE PAGINA                -->
+<!---------------------------------->
+<footer class="pie">
+  <p>EcoExperiencias · Parque Nacional Cotapata, Bolivia</p>
+  <p>Desarrollado por <a href="https://www.linkedin.com/in/alvaro-huancagb">Alvaro Huanca</a> y su equipo</p>
+</footer>
+
+<!---------------------------------->
+<!-- SCRIPT (PESTAÑAS Y ANIMACION) -->
+<!---------------------------------->
+<script>
+  document.querySelectorAll('.pestana').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.pestana').forEach(function (x) {
+        x.classList.remove('activa'); x.setAttribute('aria-selected', 'false');
+      });
+      document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('activo'); });
+      b.classList.add('activa'); b.setAttribute('aria-selected', 'true');
+      document.getElementById('tab-' + b.dataset.tab).classList.add('activo');
+    });
+  });
+
+  var obs = new IntersectionObserver(function (items) {
+    items.forEach(function (i) { if (i.isIntersecting) { i.target.classList.add('visible'); obs.unobserve(i.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.aparece').forEach(function (el) { obs.observe(el); });
+</script>
+
+</body>
+</html>

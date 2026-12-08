@@ -1,0 +1,10 @@
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Archivos de despliegue y temporales
+.netlify/
+*.zip
+node_modules/
