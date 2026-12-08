@@ -2,7 +2,7 @@
 
 Experiencia web en 360° para promover el turismo del Parque Nacional Cotapata (Bolivia). Combina imágenes tomadas en el parque, sonido ambiente, contenido educativo sobre su flora y fauna, y un minijuego en 3D.
 
-🔗 **Demo en vivo:** [LINK_NETLIFY](https://ecoexperiencias.netlify.app)
+🔗 **Demo en vivo:** https://ecoexperiencias.netlify.app
 
 ## 📸 Capturas
 
@@ -57,11 +57,11 @@ No necesita instalar nada, pero las escenas deben abrirse desde un servidor loca
 
 Las imágenes 360° fueron tomadas por el equipo en el Parque Nacional Cotapata.
 
-| Recurso | Autor / fuente | Licencia |
+| Recurso | Autor/Fuente | Licencia |
 |---|---|---|
-| Modelos 3D | COMPLETAR | COMPLETAR |
-| Audios | COMPLETAR | COMPLETAR |
-| Iconos | COMPLETAR | COMPLETAR |
+| Modelos 3D | Aaron Santiago Gomez Paredes | CC BY 4.0 |
+| Audios | Pixabay | Bajo Terminos Pixabay |
+| Iconos | ChatGPT | CC0 |
 
 ## 👥 Equipo
 
